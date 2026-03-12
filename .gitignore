@@ -1,0 +1,7 @@
+/target
+
+# Your generated log outputs
+/output
+
+.DS_Store
+Thumbs.db

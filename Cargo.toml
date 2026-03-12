@@ -1,0 +1,48 @@
+[package]
+name = "trace"
+version = "0.1.0"
+edition = "2021"
+description = "A smart, real-time log aggregator with a navigable TUI"
+authors = ["trace"]
+license = "MIT"
+
+[[bin]]
+name = "trace"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# TUI
+ratatui = "0.26"
+crossterm = "0.27"
+
+# CLI parsing
+clap = { version = "4", features = ["derive"] }
+
+# JSON parsing
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Regex filtering
+regex = "1"
+
+# Async channels
+tokio-stream = "0.1"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Signal handling
+ctrlc = { version = "3", features = ["termination"] }
+
+# Circular buffer for log storage
+circular-buffer = "0.1"
+anyhow = "1.0.102"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
